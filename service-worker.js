@@ -1,4 +1,4 @@
-const CACHE='money-flow-v1.5.9-pastel-app-icon';
+const CACHE='money-flow-v1.6.0-responsive-wallet-order-bill';
 const FILES=[
   './',
   './index.html',

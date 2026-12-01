@@ -35,6 +35,44 @@ body.dark{background-image:none}
   #app.app{height:auto;min-height:100dvh;overflow:visible}
   #app .main{height:auto;overflow:visible}
 }
+
+/* v1.6.0 responsive app shell and stable toolbar */
+html,body{height:100%;min-height:100%;overflow:hidden}
+body{overscroll-behavior:none}
+.app{height:100dvh;min-height:0;overflow:hidden}
+.main{height:100dvh;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+.top{position:sticky;top:0;z-index:40;background:var(--bg);padding:10px 0 12px;margin:0 0 14px;isolation:isolate}
+.wallet-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:14px}
+.wallet-card{min-width:0;display:flex;flex-direction:column;gap:10px}
+.wallet-card .section{margin:2px 0;align-items:flex-start;gap:8px}
+.wallet-card .wallet-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.wallet-card .wallet-order{display:flex;gap:6px;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.wallet-card .wallet-order button{flex:1}
+.bill-receipt-note{font-size:12px;color:var(--muted)}
+@media(max-width:759px){
+  .main{padding:8px 14px calc(84px + env(safe-area-inset-bottom))}
+  .top{padding:8px 0 12px;margin-bottom:12px}
+  .top .brand{font-size:15px}
+  .top .logo{width:36px;height:36px}
+  .title{font-size:clamp(21px,6vw,26px)}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wallet-grid{grid-template-columns:1fr}
+  .wallet-card{padding:15px}
+  .wallet-card .section{flex-wrap:wrap}
+  .wallet-card .wallet-actions .btn{padding:9px 11px}
+  .formgrid{grid-template-columns:1fr}
+  .panel{padding:14px;border-radius:18px}
+}
+@media(min-width:760px){
+  .app{height:100dvh;min-height:0;display:flex}
+  .main{height:100dvh;flex:1;min-width:0;padding:18px 28px 48px}
+  .top{top:0;padding:12px 0 14px}
+  .wallet-grid{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+}
+@media(min-width:1200px){
+  .main{padding:22px 42px 56px}
+  .wallet-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 </style></head><body><div id="app" class="app"><div class="login panel"><div class="brand"><div class="logo">↗</div>MONEY FLOW</div><h2>กำลังเชื่อมต่อ</h2><p class="muted" id="loginStatus">กำลังเตรียมข้อมูลการเงินของคุณ…</p></div></div><div class="toast" id="toast"></div><div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><div class="sheethead"><h3 id="modalTitle">เพิ่มรายการ</h3><button class="btn ghost" onclick="closeModal()">ปิด</button></div><div id="modalBody"></div></div></div>
 <script>
 const $=s=>document.querySelector(s);const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Bangkok'});const state={api:localStorage.getItem('mf_api')||'',data:{},page:'home',theme:localStorage.getItem('mf_theme')||'light',accent:localStorage.getItem('mf_accent')||'mint',txSort:localStorage.getItem('mf_tx_sort')||'newest',calendarMonth:localStorage.getItem('mf_calendar_month')||new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Bangkok'}).slice(0,7),calendarDate:today(),budgetMonth:localStorage.getItem('mf_budget_month')||new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Bangkok'}).slice(0,7)};let homeSelectedMonth=localStorage.getItem('mf_home_month')||new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Bangkok'}).slice(0,7);
@@ -211,7 +249,27 @@ function clearTxDate(){const d=$('#txDate');if(d)d.value=''}
 function clearTxFilters(){if($('#txSearch'))$('#txSearch').value='';if($('#txType'))$('#txType').value='';if($('#txMonth'))$('#txMonth').value='';if($('#txDate'))$('#txDate').value='';filterTx()}
 function changeTxSort(v){state.txSort=v==='oldest'?'oldest':'newest';localStorage.setItem('mf_tx_sort',state.txSort);filterTx()}
 function filterTx(){const q=($('#txSearch')?.value||'').toLowerCase(),typ=$('#txType')?.value||'',m=$('#txMonth')?.value||'',day=$('#txDate')?.value||'';let a=rows('Transactions').filter(x=>(x.type==='income'||x.type==='expense'||x.type==='transfer_in'||x.type==='transfer_out')&&(!q||(String(x.note||'')+' '+catName(x.categoryId)+' '+walletName(x.walletId)+' '+walletName(x.transferPeerWalletId)).toLowerCase().includes(q))&&(!typ||(typ==='transfer'?(x.type==='transfer_in'||x.type==='transfer_out'):x.type===typ))&&(day?String(x.date).slice(0,10)===day:(!m||String(x.date).slice(0,7)===m)));a=sortTransactions(a);const inc=a.filter(x=>x.type==='income').reduce((v,x)=>v+Number(x.amount||0),0),exp=a.filter(x=>x.type==='expense').reduce((v,x)=>v+Number(x.amount||0),0),tr=a.filter(x=>x.type==='transfer_out').reduce((v,x)=>v+Number(x.amount||0),0);if($('#txResults'))$('#txResults').innerHTML=txList(a);if($('#txIncomeTotal'))$('#txIncomeTotal').textContent=fmt(inc);if($('#txExpenseTotal'))$('#txExpenseTotal').textContent=fmt(exp);if($('#txTransferTotal'))$('#txTransferTotal').textContent=fmt(tr);if($('#txRangeLabel'))$('#txRangeLabel').textContent=day?'วันที่ '+day:m?'เดือน '+m:'ทุกช่วงเวลา'}
-function walletsPage(){let w=rows('Wallets');return `<h1 class="title">กระเป๋าเงิน</h1><button class="btn" onclick="walletForm()">＋ เพิ่มกระเป๋าเงิน</button><div class="grid" style="margin-top:14px">${w.map(x=>{let bal=Number(x.openingBalance||0)+rows('Transactions').filter(t=>t.walletId===x.id).reduce((a,t)=>a+txWalletImpact(t),0);return `<div class="panel"><div class="bubble">▣</div><div class="section">${esc(x.name)} <div class="actions"><button class="btn ghost" onclick="walletForm('${x.id}')">แก้ไข</button><button class="btn danger" onclick="del('Wallets','${x.id}')">ลบ</button></div></div><div class="muted small">${esc(x.type||'บัญชี')}</div><strong style="font-size:23px">${fmt(bal)}</strong><div class="small muted">ยอดตั้งต้น ${fmt(x.openingBalance)}</div></div>`}).join('')}</div>${w.length?'':'<div class="empty">เพิ่มกระเป๋าเงินแรกของคุณ</div>'}`}
+function walletOrderIds(){
+  const saved=settingValue('mf_wallet_order',[]);
+  const ids=Array.isArray(saved)?saved.map(String):[];
+  const existing=rows('Wallets').map(x=>String(x.id));
+  return [...ids.filter(id=>existing.includes(id)),...existing.filter(id=>!ids.includes(id))];
+}
+async function moveWalletOrder(walletId,direction){
+  const ordered=walletOrderIds(),from=ordered.indexOf(String(walletId)),to=from+direction;
+  if(from<0||to<0||to>=ordered.length)return;
+  [ordered[from],ordered[to]]=[ordered[to],ordered[from]];
+  try{await saveSettingValue('mf_wallet_order',ordered);renderPage();toast('บันทึกลำดับกระเป๋าเงินแล้ว');}
+  catch(err){toast('บันทึกลำดับไม่สำเร็จ: '+err.message);}
+}
+function walletsPage(){
+  const order=walletOrderIds(),byId=new Map(rows('Wallets').map(x=>[String(x.id),x]));
+  const w=order.map(id=>byId.get(id)).filter(Boolean);
+  return `<h1 class="title">กระเป๋าเงิน</h1><div class="actions"><button class="btn" onclick="walletForm()">＋ เพิ่มกระเป๋าเงิน</button><span class="small muted">จัดลำดับด้วยปุ่ม ↑ และ ↓ · ลำดับจะซิงค์ไปอุปกรณ์อื่น</span></div><div class="wallet-grid">${w.map((x,i)=>{
+    const bal=Number(x.openingBalance||0)+rows('Transactions').filter(t=>t.walletId===x.id).reduce((a,t)=>a+txWalletImpact(t),0);
+    return `<div class="panel wallet-card"><div class="bubble">▣</div><div class="section"><b>${esc(x.name)}</b><div class="wallet-actions"><button class="btn ghost" onclick="walletForm('${x.id}')">แก้ไข</button><button class="btn danger" onclick="del('Wallets','${x.id}')">ลบ</button></div></div><div class="muted small">${esc(x.type||'บัญชี')}</div><strong style="font-size:clamp(22px,4vw,27px)">${fmt(bal)}</strong><div class="small muted">ยอดตั้งต้น ${fmt(x.openingBalance)}</div><div class="wallet-order"><button class="btn ghost" ${i===0?'disabled':''} onclick="moveWalletOrder('${x.id}',-1)">↑ เลื่อนขึ้น</button><button class="btn ghost" ${i===w.length-1?'disabled':''} onclick="moveWalletOrder('${x.id}',1)">↓ เลื่อนลง</button></div></div>`;
+  }).join('')}</div>${w.length?'':'<div class="empty">เพิ่มกระเป๋าเงินแรกของคุณ</div>'}`;
+}
 function savingsPage(){let a=rows('SavingsGoals');return `<h1 class="title">เป้าหมายการออม</h1><button class="btn" onclick="goalForm()">＋ สร้างเป้าหมาย</button><div class="grid" style="margin-top:14px">${a.map(x=>{let pct=Math.min(100,Number(x.currentAmount)/Math.max(1,Number(x.targetAmount))*100);return `<div class="panel"><div class="section">${esc(x.name)} <div class="actions"><button class="btn ghost" onclick="goalForm('${x.id}')">แก้</button><button class="btn danger" onclick="del('SavingsGoals','${x.id}')">ลบ</button></div></div><strong style="font-size:24px">${fmt(x.currentAmount)}</strong><div class="small muted">เป้าหมาย ${fmt(x.targetAmount)}</div><div class="bar" style="margin:12px 0"><i style="width:${pct}%"></i></div><div class="small">${pct.toFixed(1)}% · กำหนด ${esc(x.deadline||'-')}</div><button class="btn secondary" style="margin-top:12px" onclick="savingAction('${x.id}')">บันทึกการออม/ถอน</button></div>`}).join('')}</div>${a.length?'':'<div class="empty">ยังไม่มีเป้าหมายการออม</div>'}`}
 function budgetMonthChanged(v){if(!v)return;state.budgetMonth=v;localStorage.setItem('mf_budget_month',v);renderPage()}
 function budgetsPage(){let m=state.budgetMonth||monthNow(),a=rows('Budgets').filter(x=>x.month===m),total=a.reduce((s,x)=>s+Number(x.amount||0),0),spentAll=a.reduce((s,x)=>s+rows('Transactions').filter(t=>t.type==='expense'&&t.categoryId===x.categoryId&&String(t.date).startsWith(m)).reduce((v,t)=>v+Number(t.amount||0),0),0);return `<h1 class="title">🌷 งบประมาณ</h1><div class="toolbar"><input type="month" value="${esc(m)}" onchange="budgetMonthChanged(this.value)"><button class="btn" onclick="budgetForm()">＋ ตั้งงบประมาณ</button></div><div class="grid"><div class="metric"><span class="small muted">งบรวม</span><strong>${fmt(total)}</strong></div><div class="metric"><span class="small muted">ใช้ไปแล้ว</span><strong class="${spentAll>total?'negative':'positive'}">${fmt(spentAll)}</strong></div></div><div class="panel" style="margin-top:14px">${a.map(x=>{let spent=rows('Transactions').filter(t=>t.type==='expense'&&t.categoryId===x.categoryId&&String(t.date).startsWith(m)).reduce((s,t)=>s+Number(t.amount),0),pct=spent/Math.max(1,Number(x.amount))*100;return `<div style="margin:12px 0"><div class="item"><div class="grow"><b>${esc(catName(x.categoryId))}</b><div class="small muted">ใช้ ${fmt(spent)} จาก ${fmt(x.amount)}</div></div><div class="actions"><button class="btn ghost" onclick="budgetForm('${x.id}')">แก้</button><button class="btn danger" onclick="del('Budgets','${x.id}')">ลบ</button></div></div><div class="bar"><i style="width:${Math.min(100,pct)}%;background:${pct>=100?'var(--red)':pct>=80?'#f59e0b':'var(--mint)'}"></i></div><div class="small ${pct>=100?'negative':pct>=80?'':'muted'}">${pct.toFixed(0)}% ${pct>=100?'เกินงบแล้ว ⚠️':pct>=80?'ใกล้ถึงงบแล้ว 💛':'ของงบประมาณ 🌱'}</div></div>`}).join('')||'<div class="empty">ยังไม่ได้ตั้งงบประมาณเดือนนี้</div>'}</div>`}
@@ -356,8 +414,81 @@ async function submitBillItems(e,gid,bid){
 }
 function groupDetails(gid){let g=rows('BillGroups').find(x=>x.id===gid),m=rows('BillMembers').filter(x=>x.groupId===gid);openModal(g.name,`<div class="list">${m.map(x=>`<div class="item"><div class="grow">${esc(x.name)}</div><button class="btn danger" onclick="del('BillMembers','${x.id}');closeModal()">ลบ</button></div>`).join('')}</div>`)}
 function billDetails(bid){let b=rows('Bills').find(x=>x.id===bid);if(!b)return;const items=rows('BillItems').filter(x=>x.billId===bid),members=rows('BillMembers').filter(x=>x.groupId===b.groupId);let ids=[];try{ids=JSON.parse(b.participantIds||'[]')}catch(e){}const people=members.filter(m=>ids.includes(m.id)),n=Math.max(1,Number(b.splitCount)||people.length||1),total=items.reduce((s,x)=>s+Number(x.amount||0),0),per=total/n;const date=new Date((b.date||today())+'T00:00:00').toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'});const rowsFull=items.map((x,i)=>`<div class="item"><div class="grow">${i+1}. ${esc(x.description)}</div><b>${fmt(x.amount)}</b></div>`).join('');const rowsSplit=items.map((x,i)=>`<div class="item"><div class="grow">${i+1}. ${esc(x.description)}</div><b>${fmt(Number(x.amount)/n)}</b></div>`).join('');openModal(b.title,`<div class="panel" style="margin:10px 0;border-top:4px solid #5145D9"><div class="small muted">${esc(date)} · ยอดเต็มก่อนหาร</div><h3 style="margin:6px 0">${esc(b.title)}</h3>${rowsFull}<div class="item"><b class="grow">รวมทั้งหมด</b><b style="color:#5145D9">${fmt(total)}</b></div></div><div class="panel" style="margin:10px 0;border-top:4px solid #10B981"><div class="small muted">${esc(date)} · หารแล้ว ${n} คน${people.length?' · '+people.map(m=>esc(m.name)).join(', '):''}</div><h3 style="margin:6px 0">${esc(b.title)}</h3>${rowsSplit}<div class="item"><b class="grow">รวมต่อคน</b><b class="positive">${fmt(per)}</b></div><div style="background:var(--mint2);border-radius:14px;padding:16px;text-align:center;margin-top:10px"><div class="small muted">แต่ละคนจ่าย</div><div style="font-size:30px;font-weight:850;color:var(--mint)">${fmt(per)}</div><div class="small muted">ยอดเต็ม ${fmt(total)} ÷ ${n} คน</div></div></div><div class="actions"><button class="btn" onclick="billForm('${b.groupId}','${b.id}')">✏️ แก้ไขบิล</button><button class="btn danger" onclick="closeModal();del('Bills','${b.id}')">ลบบิล</button><button class="btn ghost" onclick="exportBillImage('${b.id}','normal')">ดาวน์โหลดบิลปกติ</button><button class="btn secondary" onclick="exportBillImage('${b.id}','split')">ดาวน์โหลดบิลหาร</button><button class="btn" onclick="exportBillImage('${b.id}','pair')">ดาวน์โหลดภาพคู่</button></div>`);}
-function exportBillImage(bid,mode){const b=rows('Bills').find(x=>x.id===bid);if(!b)return;const items=rows('BillItems').filter(x=>x.billId===bid),all=rows('BillMembers').filter(x=>x.groupId===b.groupId);let ids=[];try{ids=JSON.parse(b.participantIds||'[]')}catch(e){}const n=Math.max(1,Number(b.splitCount)||ids.length||1),total=items.reduce((s,x)=>s+Number(x.amount||0),0),per=total/n;const W=900,pad=58,lineH=66,header=300,footer=mode==='split'?260:180,H=header+items.length*lineH+footer;const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#F4F6FB';x.fillRect(0,0,W,H);function card(y,h,color){x.fillStyle='#fff';x.strokeStyle=color;x.lineWidth=5;x.beginPath();x.roundRect(24,y,W-48,h,28);x.fill();x.stroke()}function drawBill(y,kind){const green=kind==='split';const color=green?'#07966B':'#5145D9';const shownTotal=green?per:total;const h=header+items.length*lineH+footer;card(y,h,green?'#10B981':'#DDE3EF');x.textAlign='center';x.fillStyle=green?'#E4FBF1':'#EEF0FF';x.beginPath();x.roundRect(330,y+34,240,54,27);x.fill();x.fillStyle=color;x.font='bold 28px sans-serif';x.fillText(green?`หารแล้ว ÷ ${n} คน`:'ยังไม่หาร',W/2,y+70);x.fillStyle='#182235';x.font='bold 42px sans-serif';x.fillText(b.title||'บิลค่าใช้จ่าย',W/2,y+145);x.fillStyle='#718096';x.font='26px sans-serif';x.fillText(`${b.date||''}${green?' · '+n+' คน':''}`,W/2,y+194);x.strokeStyle='#D8E0EA';x.setLineDash([12,10]);x.lineWidth=4;x.beginPath();x.moveTo(pad,y+225);x.lineTo(W-pad,y+225);x.stroke();x.setLineDash([]);items.forEach((it,i)=>{const yy=y+285+i*lineH;x.textAlign='left';x.fillStyle='#263244';x.font='28px sans-serif';x.fillText(`${i+1}. ${it.description}`,pad,yy);x.textAlign='right';x.font='bold 28px sans-serif';x.fillText(fmt(green?Number(it.amount)/n:it.amount),W-pad,yy);x.strokeStyle='#E5EAF0';x.beginPath();x.moveTo(pad,yy+20);x.lineTo(W-pad,yy+20);x.stroke();});const fy=y+285+items.length*lineH;x.textAlign='left';x.fillStyle='#1D2939';x.font='bold 34px sans-serif';x.fillText(green?`รวม ÷ ${n}`:'รวมทั้งหมด',pad,fy+24);x.textAlign='right';x.fillStyle=color;x.font='bold 38px sans-serif';x.fillText(fmt(shownTotal),W-pad,fy+24);if(green){x.fillStyle='#DDF8EC';x.beginPath();x.roundRect(pad,fy+58,W-2*pad,125,24);x.fill();x.textAlign='center';x.fillStyle='#07865F';x.font='26px sans-serif';x.fillText('คนละ',W/2,fy+98);x.font='bold 52px sans-serif';x.fillText(fmt(per),W/2,fy+153);x.font='22px sans-serif';x.fillText(`ยอดเต็ม ${fmt(total)}`,W/2,fy+184);}}
-if(mode==='pair'){const h=header+items.length*lineH+footer;const fullH=h*2+28;c.height=fullH;x.fillStyle='#F4F6FB';x.fillRect(0,0,W,fullH);drawBill(0,'normal');drawBill(h+28,'split');}else drawBill(0,mode);const fileName=`MONEY-FLOW-${mode}-${String(b.date||today()).replace(/[^0-9-]/g,'')}.png`;const saveBlob=(blob)=>{if(!blob){try{const data=c.toDataURL('image/png');const a=document.createElement('a');a.href=data;a.download=fileName;a.style.display='none';document.body.appendChild(a);a.click();a.remove();toast('สร้างภาพบิลแล้ว');}catch(err){toast('ไม่สามารถดาวน์โหลดภาพได้ กรุณาลองอีกครั้ง');}return;}const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=fileName;a.rel='noopener';a.style.display='none';document.body.appendChild(a);a.click();a.remove();toast('กำลังดาวน์โหลดภาพบิล');setTimeout(()=>URL.revokeObjectURL(url),60000);};try{c.toBlob(blob=>saveBlob(blob),'image/png');}catch(err){saveBlob(null);}}
+function exportBillImage(bid,mode){
+  const b=rows('Bills').find(x=>x.id===bid);if(!b)return;
+  const items=rows('BillItems').filter(x=>x.billId===bid);
+  let ids=[];try{ids=JSON.parse(b.participantIds||'[]')}catch(e){}
+  const n=Math.max(1,Number(b.splitCount)||ids.length||1);
+  const total=items.reduce((sum,item)=>sum+Number(item.amount||0),0),per=total/n;
+  const W=900,pad=72,rowH=82,topH=360,bottomH=330;
+  const wrapText=(ctx,text,maxWidth)=>{
+    const words=String(text??'').split('');
+    const lines=[];let line='';
+    for(const ch of words){const test=line+ch;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=ch;}else line=test;}
+    if(line)lines.push(line);return lines;
+  };
+  const singleH=topH+Math.max(1,items.length)*rowH+bottomH;
+  const count=mode==='pair'?2:1,H=singleH*count+36*(count-1);
+  const c=document.createElement('canvas');c.width=W;c.height=H;
+  const ctx=c.getContext('2d');
+  ctx.fillStyle='#f7efdf';ctx.fillRect(0,0,W,H);
+  function roundRect(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);}
+  function drawReceipt(y,kind){
+    const split=kind==='split',accent=split?'#d65b2d':'#159b78';
+    const x0=34,w=W-68,h=singleH;
+    ctx.save();ctx.shadowColor='rgba(70,55,30,.15)';ctx.shadowBlur=22;ctx.shadowOffsetY=8;
+    ctx.fillStyle='#fffdf4';roundRect(x0,y,w,h,12);ctx.fill();ctx.restore();
+    ctx.fillStyle='#fffdf4';ctx.fillRect(x0,y+16,w,h-32);
+    // perforated receipt edges
+    ctx.fillStyle='#f7efdf';
+    for(let x=x0+18;x<x0+w-8;x+=42){ctx.beginPath();ctx.arc(x,y+2,11,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(x,y+h-2,11,0,Math.PI*2);ctx.fill();}
+    // tiny receipt mark
+    ctx.fillStyle=accent;roundRect(W/2-34,y+34,68,68,18);ctx.fill();
+    ctx.fillStyle='#fff';ctx.font='bold 40px sans-serif';ctx.textAlign='center';ctx.fillText('฿',W/2,y+83);
+    ctx.fillStyle='#26231e';ctx.font='bold 43px sans-serif';ctx.fillText(split?'สรุปยอดหารค่าใช้จ่าย':'สรุปยอดค่าใช้จ่าย',W/2,y+160);
+    ctx.font='30px sans-serif';ctx.fillStyle='#57534b';
+    const dateText=new Date((b.date||today())+'T12:00:00').toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'});
+    ctx.fillText(`${dateText} · ${split?'หาร '+n+' คน':'ยอดเต็ม'}`,W/2,y+210);
+    const group=rows('BillGroups').find(g=>g.id===b.groupId);
+    if(group?.name)ctx.fillText(group.name,W/2,y+254);
+    ctx.strokeStyle='#bdb6a5';ctx.lineWidth=2;ctx.setLineDash([9,9]);ctx.beginPath();ctx.moveTo(pad,y+282);ctx.lineTo(W-pad,y+282);ctx.stroke();ctx.setLineDash([]);
+    let yy=y+332;
+    items.forEach((it,i)=>{
+      const amount=split?Number(it.amount)/n:Number(it.amount);
+      ctx.textAlign='left';ctx.fillStyle='#26231e';ctx.font='30px sans-serif';
+      const lines=wrapText(ctx,`${i+1}. ${it.description}`,W-2*pad-230);
+      lines.slice(0,2).forEach((line,j)=>ctx.fillText(line,pad,yy+j*36));
+      ctx.textAlign='right';ctx.font='bold 30px sans-serif';ctx.fillText(fmt(amount),W-pad,yy);
+      ctx.strokeStyle='#d9d2c3';ctx.lineWidth=1.5;ctx.setLineDash([5,6]);ctx.beginPath();ctx.moveTo(pad,yy+35);ctx.lineTo(W-pad,yy+35);ctx.stroke();ctx.setLineDash([]);
+      yy+=rowH;
+    });
+    const shown=split?per:total;
+    ctx.textAlign='left';ctx.fillStyle='#26231e';ctx.font='bold 36px sans-serif';ctx.fillText(split?'ยอดรวมต่อคน':'รวมทั้งหมด',pad,yy+10);
+    ctx.textAlign='right';ctx.fillText(fmt(shown),W-pad,yy+10);
+    yy+=62;
+    if(split){
+      ctx.fillStyle='#c95b2d';roundRect(pad,yy,W-2*pad,150,26);ctx.fill();
+      ctx.textAlign='left';ctx.fillStyle='#fff8ed';ctx.font='bold 34px sans-serif';ctx.fillText('ยอดที่ต้องจ่าย',pad+28,yy+58);ctx.font='28px sans-serif';ctx.fillText('(ตกคนละ)',pad+28,yy+103);
+      ctx.textAlign='right';ctx.font='bold 54px sans-serif';ctx.fillText(fmt(per),W-pad-28,yy+94);
+      yy+=180;
+    }else{
+      ctx.fillStyle='#e5f5ee';roundRect(pad,yy,W-2*pad,108,22);ctx.fill();
+      ctx.textAlign='center';ctx.fillStyle='#147c61';ctx.font='bold 38px sans-serif';ctx.fillText(`จำนวนคนหาร  ${n} คน`,W/2,yy+66);
+      yy+=130;
+    }
+    ctx.textAlign='center';ctx.fillStyle='#6f695e';ctx.font='25px sans-serif';
+    ctx.fillText(split?`คำนวณจากยอด ${fmt(total)} ÷ ${n} คน`:`บันทึกจาก MONEY FLOW`,W/2,Math.min(y+h-38,yy+16));
+    ctx.restore();
+  }
+  if(mode==='pair'){drawReceipt(0,'normal');drawReceipt(singleH+36,'split');}
+  else drawReceipt(0,mode==='split'?'split':'normal');
+  const fileName=`MONEY-FLOW-${mode}-${String(b.date||today()).replace(/[^0-9-]/g,'')}.png`;
+  const saveBlob=blob=>{
+    if(!blob){try{const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download=fileName;a.click();toast('สร้างภาพบิลแล้ว');}catch(err){toast('ไม่สามารถดาวน์โหลดภาพได้ กรุณาลองอีกครั้ง');}return;}
+    const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=fileName;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();toast('กำลังดาวน์โหลดภาพบิล');setTimeout(()=>URL.revokeObjectURL(url),60000);
+  };
+  try{c.toBlob(saveBlob,'image/png')}catch(err){saveBlob(null)}
+}
 function reconcileForm(rid=''){let w=rows('Wallets');if(!w.length)return toast('กรุณาสร้างกระเป๋าเงินก่อน');let old=rows('BankReconciliation').find(x=>String(x.id)===String(rid))||{},wid=old.walletId||w[0].id;openModal(rid?'แก้ไขผลตรวจสอบบัญชี':'ตรวจสอบยอดบัญชี',`<form onsubmit="submitRecon(event)"><input type="hidden" id="rId" value="${esc(rid)}"><div class="field"><label>บัญชี</label><select id="rWallet">${w.map(x=>`<option value="${esc(x.id)}" ${x.id===wid?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div><div class="field"><label>ยอดเงินจริง</label><input id="rActual" type="number" step="0.01" value="${old.actualBalance??''}" required></div><div class="field"><label>วันที่ตรวจสอบ</label><input id="rDate" type="date" value="${esc(String(old.date||today()).slice(0,10))}" required></div><div class="field"><label>หมายเหตุ</label><input id="rNote" value="${esc(old.note||'')}"></div><button class="btn" style="width:100%">${rid?'บันทึกการแก้ไข':'ตรวจสอบและบันทึก'}</button></form>`)}async function submitRecon(e){e.preventDefault();let rid=$('#rId').value,wid=$('#rWallet').value,w=rows('Wallets').find(x=>x.id===wid);if(!w)return toast('ไม่พบบัญชีที่เลือก');let system=Number(w.openingBalance||0)+rows('Transactions').filter(x=>x.walletId===wid).reduce((a,x)=>a+txWalletImpact(x),0),actual=+$('#rActual').value;try{await save('BankReconciliation',{id:rid||id(),walletId:wid,date:$('#rDate').value,actualBalance:actual,systemBalance:system,difference:actual-system,note:$('#rNote').value});closeModal();toast(Math.abs(actual-system)<.005?'ยอดตรงกัน':'พบส่วนต่าง '+fmt(actual-system))}catch(x){toast(x.message)}}
 function exportCSV(){let a=rows('Transactions'),header=['id','type','amount','category','wallet','date','note'];let csv=[header.join(','),...a.map(x=>[x.id,x.type,x.amount,catName(x.categoryId),walletName(x.walletId),x.date,x.note].map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(','))].join('\n');download('money-flow-transactions.csv','\ufeff'+csv,'text/csv;charset=utf-8')}
 function backup(){download('money-flow-backup.json',JSON.stringify(state.data,null,2),'application/json')}function download(name,content,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}function changeApi(){let v=prompt('Google Apps Script Web App URL (ลงท้ายด้วย /exec)',state.api);if(v){state.api=v.trim();localStorage.setItem('mf_api',state.api);refresh()}}
