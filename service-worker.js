@@ -1,9 +1,8 @@
-const CACHE='money-flow-v1.5.8-mobile-scroll-nav';
+const CACHE='money-flow-v1.5.9-pastel-app-icon';
 const FILES=[
   './',
   './index.html',
   './manifest.json',
-  './icon.svg',
   './icon-192.png',
   './icon-512.png',
   './apple-touch-icon.png'
