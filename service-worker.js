@@ -1,4 +1,4 @@
-const CACHE='money-flow-v1.6.4-bill-scroll-fix';
+const CACHE='money-flow-v1.6.5-custom-category-icons';
 const FILES=[
   './',
   './index.html',
