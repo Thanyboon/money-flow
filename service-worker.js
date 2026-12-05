@@ -1,4 +1,4 @@
-const CACHE='money-flow-v1.7.0-recurring-analytics-receipts';
+const CACHE='money-flow-v1.7.1-wallet-dashboard-nav';
 const FILES=[
   './',
   './index.html',
