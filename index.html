@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10b981"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MONEY FLOW"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><title>MONEY FLOW</title><style>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10b981"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MONEY FLOW"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><title>MONEY FLOW v1.8.0</title><style>
 :root{--bg:#f4f7f8;--panel:#fff;--text:#17212f;--muted:#718096;--line:#e5ebef;--mint:#10b981;--mint2:#d1fae5;--navy:#101827;--red:#f36b82;--shadow:0 8px 28px #17212f0c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body.dark{--bg:#0e1724;--panel:#172334;--text:#edf4f5;--muted:#a2b0c0;--line:#2a3a4e;--mint2:#183d34;--shadow:0 8px 28px #0003}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100dvh}.sidebar{display:none}.main{max-width:1200px;margin:auto;padding:20px 16px 120px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.4px}.logo{width:38px;height:38px;border-radius:13px;background:var(--mint);display:grid;place-items:center;color:#073b2c;font-size:22px}.muted{color:var(--muted)}.small{font-size:12px}.title{font-size:25px;font-weight:800;margin:5px 0 18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:17px;box-shadow:var(--shadow)}.hero{background:linear-gradient(135deg,#102337,#174b3b);color:#fff;border:0}.hero .muted{color:#b8d4cc}.balance{font-size:34px;font-weight:800;letter-spacing:-1px;margin:8px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.metric{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}.metric strong{display:block;font-size:20px;margin-top:8px}.positive{color:#16a36d}.negative{color:var(--red)}.section{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px;font-weight:750}.btn{border:0;border-radius:12px;padding:11px 15px;background:var(--mint);color:#073b2c;font-weight:750}.btn.secondary{background:var(--mint2);color:var(--text)}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}.btn.danger{background:#ffe4e8;color:#a21d38}.actions{display:flex;gap:8px;flex-wrap:wrap}.list{display:grid;gap:9px}.item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.bubble{width:40px;height:40px;border-radius:13px;background:var(--mint2);display:grid;place-items:center}.grow{flex:1;min-width:0}.amount{font-weight:800;white-space:nowrap}.nav{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;inset-inline:0;width:100%;height:calc(68px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:flex-start;gap:2px;padding:5px 6px calc(5px + env(safe-area-inset-bottom));z-index:999;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;transform:none!important;contain:layout paint}.nav button{background:none;border:0;color:var(--muted);font-size:10px;display:grid;gap:4px;justify-items:center;align-content:center;flex:0 0 76px;min-width:76px;height:56px;padding:3px 2px;white-space:nowrap}.nav button span{font-size:20px}.nav button.active{color:var(--mint);font-weight:800}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:13px;color:var(--muted)}input,select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:12px;border-radius:11px;min-height:44px}textarea{min-height:75px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.toolbar input{flex:1;min-width:150px}.pill{display:inline-block;border-radius:99px;background:var(--mint2);padding:5px 9px;font-size:11px}.bar{height:9px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--mint);border-radius:99px}.chart{display:flex;align-items:end;gap:9px;height:130px;padding:10px 2px}.chartcol{flex:1;display:flex;gap:3px;align-items:end;height:100%}.chartcol i{flex:1;border-radius:5px 5px 2px 2px;background:var(--mint);min-height:3px}.chartcol b{flex:1;border-radius:5px 5px 2px 2px;background:var(--red);min-height:3px}.labels{display:flex;justify-content:space-around;color:var(--muted);font-size:10px}.empty{text-align:center;color:var(--muted);padding:28px 8px}.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;z-index:1000;padding:12px 12px calc(12px + env(safe-area-inset-bottom));overflow-y:auto}.modal.show{display:flex}.bill-preview{display:block;width:100%;height:auto;max-height:65dvh;object-fit:contain;background:#f4f6fb;border-radius:12px;border:1px solid var(--line);touch-action:pan-y}.preview-hint{font-size:13px;color:var(--muted);text-align:center;margin:8px 0 14px}.sheet{background:var(--panel);color:var(--text);width:min(620px,100%);max-height:calc(100dvh - 24px - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;border-radius:22px;padding:20px}.sheethead{display:flex;justify-content:space-between;align-items:center}.toast{position:fixed;top:15px;left:50%;transform:translateX(-50%);background:#102337;color:#fff;padding:12px 18px;border-radius:12px;z-index:20;display:none;max-width:90%;font-size:13px}.toast.show{display:block}.login{max-width:420px;margin:12vh auto;padding:22px}.sync{font-size:11px;color:var(--muted)}.bill-card{border-radius:18px;padding:16px;background:var(--panel);border:1px solid var(--line)}@media(min-width:760px){.app{display:flex}.sidebar{display:flex;flex-direction:column;width:230px;flex:0 0 230px;box-sizing:border-box;background:var(--panel);border-right:1px solid var(--line);padding:22px 14px;gap:7px;position:sticky;top:0;height:100dvh;overflow-y:auto;overscroll-behavior:contain;align-self:flex-start}.sidebar button{text-align:left;padding:12px;border:0;border-radius:11px;background:transparent;color:var(--text)}.sidebar button.active{background:var(--mint2);color:var(--mint);font-weight:800}.main{flex:1;padding:28px 30px 50px}.nav{display:none}.grid.metrics{grid-template-columns:repeat(4,1fr)}.modal{align-items:center}.formgrid{grid-template-columns:1fr 1fr}}@media(min-width:1000px){.main{padding:34px 42px 60px}.contentgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}}
 
 /* Cute pastel polish */
@@ -166,47 +166,52 @@ html,body{height:100%;min-height:100%;overflow:hidden}
 }
 @media(max-width:420px){.bill-draft-row .bill-draft-amount{flex:0 0 88px;width:88px}.bill-draft-row .bill-draft-name{min-width:70px}}
 
-</style></head><body><div id="app" class="app"><div class="login panel"><div class="brand"><div class="logo">↗</div>MONEY FLOW</div><h2>กำลังเชื่อมต่อ</h2><p class="muted" id="loginStatus">กำลังเตรียมข้อมูลการเงินของคุณ…</p></div></div><div class="toast" id="toast"></div><div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><div class="sheethead"><h3 id="modalTitle">เพิ่มรายการ</h3><button class="btn ghost" onclick="closeModal()">ปิด</button></div><div id="modalBody"></div></div></div>
+.mf-auth-gate{position:fixed;inset:0;z-index:5000;background:var(--bg);display:none;place-items:center;padding:22px}.mf-auth-card{width:min(420px,100%);background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:var(--shadow);text-align:center}.mf-google{width:100%;margin-top:18px;background:#fff;color:#222;border:1px solid #dadce0;border-radius:12px;padding:13px;font-weight:750}.mf-account{font-size:12px;color:var(--muted);margin-top:8px;overflow-wrap:anywhere}
+</style></head><body><div class="mf-auth-gate" id="mfAuthGate"><div class="mf-auth-card"><div class="brand" style="justify-content:center"><div class="logo">↗</div>MONEY FLOW</div><h2 id="mfAuthTitle">เข้าสู่ระบบ</h2><p class="muted" id="mfAuthMessage">เข้าสู่ระบบด้วย Google เพื่อใช้พื้นที่การเงินส่วนตัวของคุณ</p><button class="mf-google" id="mfGoogleBtn" onclick="signInGoogle()">เข้าสู่ระบบด้วย Google</button><div class="mf-account" id="mfAuthAccount"></div></div></div><div id="app" class="app"><div class="login panel"><div class="brand"><div class="logo">↗</div>MONEY FLOW</div><h2>กำลังเชื่อมต่อ</h2><p class="muted" id="loginStatus">กำลังเตรียมข้อมูลการเงินของคุณ…</p></div></div><button id="mfSignOut" class="btn ghost" style="position:fixed;right:12px;top:10px;z-index:900;display:none;font-size:11px;padding:7px 10px" onclick="signOutGoogle()">ออกจากระบบ</button><div class="toast" id="toast"></div><div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><div class="sheethead"><h3 id="modalTitle">เพิ่มรายการ</h3><button class="btn ghost" onclick="closeModal()">ปิด</button></div><div id="modalBody"></div></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
-const $=s=>document.querySelector(s);const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Bangkok'});const state={api:localStorage.getItem('mf_api')||'',data:{},page:'home',theme:localStorage.getItem('mf_theme')||'light',accent:localStorage.getItem('mf_accent')||'mint',txSort:localStorage.getItem('mf_tx_sort')||'newest',calendarMonth:localStorage.getItem('mf_calendar_month')||new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Bangkok'}).slice(0,7),calendarDate:today(),budgetMonth:localStorage.getItem('mf_budget_month')||new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Bangkok'}).slice(0,7)};let homeSelectedMonth=localStorage.getItem('mf_home_month')||new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Bangkok'}).slice(0,7);
+// Firebase Web configuration from the user's MONEY FLOW Firebase project.
+const MF_FIREBASE_CONFIG={apiKey:"AIzaSyBs-rM-NnRNWhH4nUPpJSyF34IQZFONVnw",authDomain:"money-flow-f451e.firebaseapp.com",projectId:"money-flow-f451e",storageBucket:"money-flow-f451e.firebasestorage.app",messagingSenderId:"341068480558",appId:"1:341068480558:web:ca2480043684efc6755fbf",measurementId:"G-MQYLGVBGT9"};
+if(!firebase.apps.length)firebase.initializeApp(MF_FIREBASE_CONFIG);
+const mfAuth=firebase.auth(),mfDb=firebase.firestore();
+</script>
+<script>
+const $=s=>document.querySelector(s);const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Bangkok'});const state={api:false,uid:'',user:null,data:{},page:'home',theme:localStorage.getItem('mf_theme')||'light',accent:localStorage.getItem('mf_accent')||'mint',txSort:localStorage.getItem('mf_tx_sort')||'newest',calendarMonth:localStorage.getItem('mf_calendar_month')||new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Bangkok'}).slice(0,7),calendarDate:today(),budgetMonth:localStorage.getItem('mf_budget_month')||new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Bangkok'}).slice(0,7)};let homeSelectedMonth=localStorage.getItem('mf_home_month')||new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Bangkok'}).slice(0,7);
 const tables=['Transactions','Wallets','Categories','Budgets','SavingsGoals','SavingsHistory','BankReconciliation','BillGroups','BillMembers','Bills','BillItems','BillPayments','Settings'];
 const fmt=n=>new Intl.NumberFormat('th-TH',{style:'currency',currency:'THB',maximumFractionDigits:2}).format(Number(n)||0);const id=()=>crypto.randomUUID?crypto.randomUUID():'id-'+Date.now()+'-'+Math.random().toString(36).slice(2);
 function toast(s){let t=$('#toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function postApi(params){
-  return new Promise((resolve,reject)=>{
-    if(!state.api) return reject(Error('กรุณาตั้งค่า Google Apps Script URL'));
-    const nonce=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()).replace(/[^a-zA-Z0-9]/g,'');
-    const frame=document.createElement('iframe'),form=document.createElement('form');
-    const frameName='mf_frame_'+nonce;
-    frame.name=frameName;frame.style.display='none';frame.setAttribute('aria-hidden','true');
-    form.method='POST';form.action=state.api;form.target=frameName;form.style.display='none';
-    Object.entries({...params,nonce}).forEach(([k,v])=>{
-      const input=document.createElement('input');input.type='hidden';input.name=k;input.value=String(v??'');form.appendChild(input);
-    });
-    let finished=false;
-    const cleanup=()=>{window.removeEventListener('message',onMessage);clearTimeout(timer);form.remove();frame.remove()};
-    const finish=(fn,value)=>{if(finished)return;finished=true;cleanup();fn(value)};
-    const onMessage=(event)=>{
-      // Apps Script HtmlService may wrap the response in an additional sandbox iframe.
-      // The one-time random nonce binds the reply to this request.
-      const data=event.data;
-      if(!data||data.mf!==true||data.nonce!==nonce)return;
-      finish(resolve,data.payload);
-    };
-    window.addEventListener('message',onMessage);
-    const timer=setTimeout(()=>finish(reject,Error('หมดเวลาการเชื่อมต่อ กรุณาตรวจสอบ URL และอินเทอร์เน็ต')),25000);
-    document.body.append(frame,form);
-    form.submit();
-  });
+function userTableRef(table){if(!state.uid)throw Error('กรุณาเข้าสู่ระบบก่อน');return mfDb.collection('users').doc(state.uid).collection('tables').doc(table).collection('records')}
+async function api(action,extra={}){
+  if(!state.user||!state.uid)throw Error('กรุณาเข้าสู่ระบบด้วย Google ก่อน');
+  if(action==='bootstrap'){
+    const data={};
+    for(const table of tables){const snap=await userTableRef(table).get();data[table]=snap.docs.map(d=>d.data());}
+    return {ok:true,data};
+  }
+  if(action==='mutate'){
+    const table=String(extra.table||'');if(!tables.includes(table))throw Error('INVALID_TABLE');
+    if(extra.op==='delete'){if(!extra.id)throw Error('MISSING_ID');await userTableRef(table).doc(String(extra.id)).delete();return {ok:true};}
+    if(extra.op==='upsert'){
+      const row=typeof extra.row==='string'?JSON.parse(extra.row):extra.row;
+      if(!row||!row.id)throw Error('INVALID_ROW');
+      await userTableRef(table).doc(String(row.id)).set(row,{merge:false});return {ok:true,row};
+    }
+    throw Error('INVALID_OPERATION');
+  }
+  throw Error('UNKNOWN_ACTION');
 }
-async function api(action,extra={}){return postApi({action,...extra})}
-const QUEUE_KEY='mf_pending_mutations';
-function pendingOps(){try{return JSON.parse(localStorage.getItem(QUEUE_KEY)||'[]')}catch(e){return []}}
-function saveCache(){localStorage.setItem('mf_cache',JSON.stringify(state.data))}
-function queueMutation(op){const q=pendingOps();q.push({...op,qid:id()});localStorage.setItem(QUEUE_KEY,JSON.stringify(q));}
+function signInGoogle(){const provider=new firebase.auth.GoogleAuthProvider();mfAuth.signInWithPopup(provider).catch(e=>{console.error(e);toast('เข้าสู่ระบบไม่สำเร็จ: '+e.message)})}
+async function signOutGoogle(){if(!confirm('ต้องการออกจากระบบ MONEY FLOW หรือไม่?'))return;await mfAuth.signOut();}
+function showAuthGate(user){const gate=$('#mfAuthGate');if(!gate)return;gate.style.display=user?'none':'grid';$('#mfAuthTitle').textContent=user?'เข้าสู่ระบบแล้ว':'เข้าสู่ระบบ';$('#mfAuthMessage').textContent=user?'กำลังเตรียมข้อมูลส่วนตัวของคุณ…':'เข้าสู่ระบบด้วย Google เพื่อใช้พื้นที่การเงินส่วนตัวของคุณ';$('#mfGoogleBtn').style.display=user?'none':'block';$('#mfAuthAccount').textContent=user?(user.email||''):'';}
+const queueKey=()=> 'mf_pending_mutations_'+(state.uid||'signed-out');const cacheKey=()=> 'mf_cache_'+(state.uid||'signed-out');
+function pendingOps(){try{return JSON.parse(localStorage.getItem(queueKey())||'[]')}catch(e){return []}}
+function saveCache(){localStorage.setItem(cacheKey(),JSON.stringify(state.data))}
+function queueMutation(op){const q=pendingOps();q.push({...op,qid:id()});localStorage.setItem(queueKey(),JSON.stringify(q));}
 let flushing=false;
 async function flushQueue(){
-  if(flushing||!state.api||!navigator.onLine)return;
+  if(flushing||!state.user||!navigator.onLine)return;
   flushing=true;
   try{
     while(true){
@@ -218,7 +223,7 @@ async function flushQueue(){
         const list=state.data[op.table]||(state.data[op.table]=[]),at=list.findIndex(x=>String(x.id)===String(r.row.id));
         if(at>=0)list[at]=r.row;else list.push(r.row);
       }
-      const latest=pendingOps().filter(x=>x.qid!==op.qid);localStorage.setItem(QUEUE_KEY,JSON.stringify(latest));saveCache();
+      const latest=pendingOps().filter(x=>x.qid!==op.qid);localStorage.setItem(queueKey(),JSON.stringify(latest));saveCache();
     }
     state.lastSync=new Date();renderPage();
   }catch(err){console.warn('MONEY FLOW sync pending:',err.message);toast('บันทึกในเครื่องแล้ว รอซิงค์: '+err.message)}
@@ -416,7 +421,7 @@ function categoryVisualForm(cid){const c=rows('Categories').find(x=>String(x.id)
 function clearCategoryImage(previewId,inputId){window.categoryEditingImage='';const im=document.getElementById(previewId);if(im){im.src='';im.hidden=true}const f=document.getElementById(inputId);if(f)f.value=''}
 async function submitCategoryVisual(e,cid){e.preventDefault();const c=rows('Categories').find(x=>String(x.id)===String(cid));if(!c)return;try{const file=$('#catEditImageFile')?.files?.[0];let iconImage=window.categoryEditingImage||'';if(file)iconImage=await compressCategoryImage(file);const icon=$('#catEditEmoji').value.trim()||$('#catEditIcon').value;await save('Categories',{...c,icon,color:$('#catEditColor').value,iconImage});categoryManager(c.type);toast('บันทึกไอคอนหมวดหมู่แล้ว')}catch(err){toast('บันทึกไม่สำเร็จ: '+err.message)}}
 async function addCategory(e){e.preventDefault();const name=$('#catNewName').value.trim(),type=$('#catType').value;if(!name)return;if(rows('Categories').some(c=>c.type===type&&String(c.name).trim().toLowerCase()===name.toLowerCase()))return toast('มีหมวดหมู่นี้อยู่แล้ว');try{const file=$('#catNewImageFile')?.files?.[0],iconImage=file?await compressCategoryImage(file):'';await save('Categories',{id:id(),name,type,icon:$('#catNewEmoji').value.trim()||$('#catNewIcon').value,color:$('#catNewColor').value,iconImage,active:true});categoryManager(type)}catch(x){toast('เพิ่มหมวดหมู่ไม่สำเร็จ: '+x.message)}}
-async function deleteCategory(cid){const c=rows('Categories').find(x=>x.id===cid);if(!c)return;const used=rows('Transactions').some(x=>x.categoryId===cid)||rows('Budgets').some(x=>x.categoryId===cid);if(used)return toast('หมวดหมู่นี้มีธุรกรรมหรืองบประมาณใช้อยู่ กรุณาแก้รายการที่ใช้อยู่ก่อน');if(!confirm(`ยืนยันลบหมวดหมู่ “${c.name}” หรือไม่?`))return;try{const r=await api('mutate',{table:'Categories',op:'delete',id:cid});if(!r.ok)throw Error(r.error||'ลบไม่สำเร็จ');state.data.Categories=rows('Categories').filter(x=>x.id!==cid);localStorage.setItem('mf_cache',JSON.stringify(state.data));categoryManager($('#catType')?.value||c.type);renderPage();toast('ลบหมวดหมู่แล้ว');}catch(x){toast('ลบหมวดหมู่ไม่สำเร็จ: '+x.message)}}
+async function deleteCategory(cid){const c=rows('Categories').find(x=>x.id===cid);if(!c)return;const used=rows('Transactions').some(x=>x.categoryId===cid)||rows('Budgets').some(x=>x.categoryId===cid);if(used)return toast('หมวดหมู่นี้มีธุรกรรมหรืองบประมาณใช้อยู่ กรุณาแก้รายการที่ใช้อยู่ก่อน');if(!confirm(`ยืนยันลบหมวดหมู่ “${c.name}” หรือไม่?`))return;try{const r=await api('mutate',{table:'Categories',op:'delete',id:cid});if(!r.ok)throw Error(r.error||'ลบไม่สำเร็จ');state.data.Categories=rows('Categories').filter(x=>x.id!==cid);localStorage.setItem(cacheKey(),JSON.stringify(state.data));categoryManager($('#catType')?.value||c.type);renderPage();toast('ลบหมวดหมู่แล้ว');}catch(x){toast('ลบหมวดหมู่ไม่สำเร็จ: '+x.message)}}
 function transferForm(transferId=''){
   const existingPair=transferId?rows('Transactions').filter(x=>x.transferId===transferId):[];
   const oldOut=existingPair.find(x=>x.type==='transfer_out')||{};
@@ -447,10 +452,10 @@ async function submitTransfer(e,editTransferId=''){
     await save('Transactions',outgoing,{silent:true});
     try{await save('Transactions',incoming,{silent:true})}
     catch(err){
-      if(!editTransferId){try{await api('mutate',{table:'Transactions',op:'delete',id:outId})}catch(_){};state.data.Transactions=rows('Transactions').filter(x=>x.id!==outId);localStorage.setItem('mf_cache',JSON.stringify(state.data));}
+      if(!editTransferId){try{await api('mutate',{table:'Transactions',op:'delete',id:outId})}catch(_){};state.data.Transactions=rows('Transactions').filter(x=>x.id!==outId);localStorage.setItem(cacheKey(),JSON.stringify(state.data));}
       else {
         try{await api('mutate',{table:'Transactions',op:'upsert',row:JSON.stringify(oldOut)});await api('mutate',{table:'Transactions',op:'upsert',row:JSON.stringify(oldIn)})}catch(rollbackErr){toast('แก้ไขรายการโอนบางส่วนไม่สำเร็จ กรุณาตรวจสอบบัญชีทั้งสองฝั่ง')}
-        state.data.Transactions=rows('Transactions').map(x=>x.id===oldOut.id?oldOut:x.id===oldIn.id?oldIn:x);localStorage.setItem('mf_cache',JSON.stringify(state.data));
+        state.data.Transactions=rows('Transactions').map(x=>x.id===oldOut.id?oldOut:x.id===oldIn.id?oldIn:x);localStorage.setItem(cacheKey(),JSON.stringify(state.data));
       }
       throw err;
     }
@@ -464,11 +469,11 @@ async function delTransfer(transferId){
   if(!confirm('ยืนยันลบรายการโอนนี้? ยอดเงินทั้งสองบัญชีจะถูกปรับกลับ'))return;
   const snapshot=[...rows('Transactions')];
   state.data.Transactions=rows('Transactions').filter(x=>x.transferId!==transferId);
-  localStorage.setItem('mf_cache',JSON.stringify(state.data));renderPage();
+  localStorage.setItem(cacheKey(),JSON.stringify(state.data));renderPage();
   try{
     for(const item of pair){const result=await api('mutate',{table:'Transactions',op:'delete',id:item.id});if(!result.ok)throw Error(result.error||'ลบรายการไม่สำเร็จ')}
-    state.lastSync=new Date();localStorage.setItem('mf_cache',JSON.stringify(state.data));renderPage();toast('ลบรายการโอนแล้ว');
-  }catch(err){state.data.Transactions=snapshot;localStorage.setItem('mf_cache',JSON.stringify(state.data));renderPage();toast('ลบรายการโอนไม่สำเร็จ: '+err.message)}
+    state.lastSync=new Date();localStorage.setItem(cacheKey(),JSON.stringify(state.data));renderPage();toast('ลบรายการโอนแล้ว');
+  }catch(err){state.data.Transactions=snapshot;localStorage.setItem(cacheKey(),JSON.stringify(state.data));renderPage();toast('ลบรายการโอนไม่สำเร็จ: '+err.message)}
 }
 function txForm(type='',rid=''){let old=rows('Transactions').find(x=>x.id===rid)||{},t=type||old.type||'expense',cats=rows('Categories').filter(x=>x.type===t),opts=a=>a.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');openModal(rid?'แก้ไขธุรกรรม':'เพิ่มธุรกรรม',`<form onsubmit="submitTx(event,'${rid}')"><div class="field"><label>ประเภท</label><select id="fType" onchange="refreshCatOptions()"><option value="expense" ${t==='expense'?'selected':''}>รายจ่าย</option><option value="income" ${t==='income'?'selected':''}>รายรับ</option></select></div><div class="field"><label>จำนวนเงิน (บาท)</label><input id="fAmount" type="number" min="0.01" step="0.01" required value="${esc(old.amount||'')}"></div><div class="formgrid"><div class="field"><label>หมวดหมู่</label><select id="fCategory">${cats.map(c=>`<option value="${esc(c.id)}">${categoryIcon(c)} ${esc(c.name)}</option>`).join('')}</select></div><div class="field"><label>กระเป๋าเงิน</label><select id="fWallet" required>${rows('Wallets').map(w=>`<option value="${esc(w.id)}">${walletOptionLabel(w)}</option>`).join('')}</div></div><div class="field"><label>วันที่</label><input id="fDate" type="date" value="${esc(old.date||today())}" required></div><div class="field"><label>หมายเหตุ</label><textarea id="fNote">${esc(old.note||'')}</textarea></div><button type="button" class="btn ghost" style="width:100%;margin-bottom:8px" onclick="receiptScanner()">📷 สแกนใบเสร็จเพื่อช่วยกรอก</button><button class="btn" style="width:100%">บันทึก</button>${rid?`<button type="button" class="btn danger" style="width:100%;margin-top:8px" onclick="del('Transactions','${rid}');closeModal()">ลบรายการ</button>`:''}</form>`);$('#fWallet').value=old.walletId||rows('Wallets')[0]?.id||'';$('#fCategory').value=old.categoryId||cats[0]?.id||''}
 function refreshCatOptions(){let t=$('#fType').value,a=rows('Categories').filter(x=>x.type===t);$('#fCategory').innerHTML=a.map(x=>`<option value="${esc(x.id)}">${categoryIcon(x)} ${esc(x.name)}</option>`).join('')||'<option value="">ยังไม่มีหมวดหมู่ — เพิ่มได้จากปุ่มจัดการ</option>'}
@@ -543,7 +548,7 @@ async function submitBillItems(e,gid,bid){
     for(const x of oldItems){const r=await api('mutate',{table:'BillItems',op:'delete',id:x.id});if(!r.ok)throw Error(r.error||'ลบรายการเดิมไม่สำเร็จ');state.data.BillItems=rows('BillItems').filter(z=>z.id!==x.id);}
     const newItems=billDraft.map(x=>({id:x.id||id(),billId:b.id,description:x.name,amount:Number(x.amount),memberShares:JSON.stringify(selected.map(memberId=>({memberId,amount:Number((Number(x.amount)/n).toFixed(2))}))),sourceTransactionId:x.sourceTransactionId||''}));
     for(const x of newItems)await save('BillItems',x,{silent:true});
-    localStorage.setItem('mf_cache',JSON.stringify(state.data));state.lastSync=new Date();closeModal();renderPage();toast(bid?'แก้ไขบิลแล้ว':'บันทึกบิลแล้ว');billDetails(b.id);
+    localStorage.setItem(cacheKey(),JSON.stringify(state.data));state.lastSync=new Date();closeModal();renderPage();toast(bid?'แก้ไขบิลแล้ว':'บันทึกบิลแล้ว');billDetails(b.id);
   }catch(x){toast('บันทึกไม่สำเร็จ: '+x.message);btn.disabled=false;btn.textContent='บันทึกบิล';}
 }
 function groupDetails(gid){let g=rows('BillGroups').find(x=>x.id===gid),m=rows('BillMembers').filter(x=>x.groupId===gid);openModal(g.name,`<div class="list">${m.map(x=>`<div class="item"><div class="grow">${esc(x.name)}</div><button class="btn danger" onclick="del('BillMembers','${x.id}');closeModal()">ลบ</button></div>`).join('')}</div>`)}
@@ -648,7 +653,7 @@ async function restoreFromFile(input){
    for(const row of arr){if(!row||typeof row!=='object'||Array.isArray(row)||row.id===undefined||row.id===null||String(row.id)==='')throw Error('พบรายการที่ไม่มีรหัสในตาราง '+t);count++;}
   }
   if(!count)throw Error('ไม่พบข้อมูลสำหรับกู้คืนในไฟล์นี้');
-  if(!state.api)throw Error('กรุณาเชื่อมต่อ Google Sheets ก่อนกู้คืนข้อมูล');
+  if(!state.user)throw Error('กรุณาเข้าสู่ระบบก่อนกู้คืนข้อมูล');
   if(!navigator.onLine)throw Error('ต้องเชื่อมต่ออินเทอร์เน็ตก่อนกู้คืนข้อมูล');
   if(!confirm('พบข้อมูล '+count+' รายการจากไฟล์ '+file.name+'\n\nระบบจะรวมข้อมูลเข้ากับข้อมูลปัจจุบัน หากรหัสรายการตรงกันจะอัปเดตรายการนั้น และจะไม่ลบรายการอื่น\n\nก่อนเริ่ม ระบบจะดาวน์โหลดข้อมูลปัจจุบันเป็นไฟล์สำรองให้คุณก่อน ต้องการดำเนินการต่อหรือไม่?'))return;
   await flushQueue();
@@ -666,41 +671,24 @@ async function restoreFromFile(input){
  }catch(err){console.error('MONEY FLOW restore:',err);try{if(state.api&&navigator.onLine)await refresh()}catch(syncErr){console.warn('Restore recovery refresh:',syncErr)}toast('กู้คืนไม่สำเร็จ: '+err.message+' · ไฟล์สำรองก่อนกู้คืนถูกดาวน์โหลดแล้ว');}
  finally{input.value='';}
 }
-function changeApi(){let v=prompt('Google Apps Script Web App URL (ลงท้ายด้วย /exec)',state.api);if(v){state.api=v.trim();localStorage.setItem('mf_api',state.api);refresh()}}
+function changeApi(){toast('MONEY FLOW v1.8 ใช้บัญชี Google และ Firestore ไม่ต้องตั้งค่า Apps Script URL แล้ว')}
 async function boot(){
-  initDragSorting();
-  // Render the app shell immediately. Network access must never block the UI.
-  document.body.classList.toggle('dark',state.theme==='dark');
-  let cached=localStorage.getItem('mf_cache');
-  if(cached){try{state.data=JSON.parse(cached)||{};}catch(e){state.data={};}}
-  tables.forEach(t=>state.data[t] ||= []);
-  applyAccent();
+  initDragSorting();document.body.classList.toggle('dark',state.theme==='dark');applyAccent();
   renderShell();
-  const syncNodes=()=>document.querySelectorAll('.sync');
-  const setSync=(msg)=>syncNodes().forEach(n=>n.textContent=msg);
-  if('serviceWorker' in navigator){
-    navigator.serviceWorker.register('service-worker.js').catch(e=>console.warn('SW registration:',e));
-  }
-  if(!state.api){
-    setSync('ยังไม่ได้เชื่อมต่อ Google Sheets');
-    toast('กรุณาเข้า ตั้งค่า → เปลี่ยน URL เพื่อเชื่อมต่อข้อมูล');
-    return;
-  }
-  setSync('แสดงข้อมูลในเครื่อง · กำลังซิงค์เบื้องหลัง');
-  // Bound startup wait; the screen is already usable even if Apps Script is slow.
-  const startup=loadData();
-  const timeout=new Promise((_,reject)=>setTimeout(()=>reject(Error('การเชื่อมต่อใช้เวลานานเกินไป')),12000));
-  try{
-    await Promise.race([startup,timeout]);
-    renderShell();
-    setSync('ซิงค์ล่าสุด '+new Date().toLocaleTimeString('th-TH'));
-    if(pendingOps().length)toast('มีรายการรอซิงค์ '+pendingOps().length+' รายการ');
-  }catch(e){
-    console.warn('MONEY FLOW startup sync:',e);
-    setSync('ยังไม่ซิงค์ · ใช้ข้อมูลในเครื่องได้');
-    toast('เชื่อมต่อ Google Sheets ไม่สำเร็จ แต่ยังใช้หน้าจอและข้อมูลที่บันทึกในเครื่องได้');
-  }
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('service-worker.js').catch(e=>console.warn('SW registration:',e));
+  showAuthGate(null);
+  mfAuth.onAuthStateChanged(async user=>{
+    state.user=user||null;state.uid=user?user.uid:'';state.api=!!user;
+    if(!user){const so=$('#mfSignOut');if(so)so.style.display='none';state.data={};tables.forEach(t=>state.data[t]=[]);renderShell();showAuthGate(null);return;}
+    showAuthGate(user);const so=$('#mfSignOut');if(so)so.style.display='block';
+    // Cache and pending writes are isolated by Firebase UID.
+    try{const cached=localStorage.getItem(cacheKey());state.data=cached?JSON.parse(cached)||{}:{};}catch(e){state.data={};}
+    tables.forEach(t=>state.data[t] ||= []);renderShell();
+    const nodes=()=>document.querySelectorAll('.sync');nodes().forEach(n=>n.textContent='กำลังโหลดข้อมูลส่วนตัว…');
+    try{await loadData();renderShell();nodes().forEach(n=>n.textContent='ซิงค์ล่าสุด '+new Date().toLocaleTimeString('th-TH'));if(pendingOps().length)toast('มีรายการรอซิงค์ '+pendingOps().length+' รายการ');}
+    catch(e){console.error('Firestore load:',e);nodes().forEach(n=>n.textContent='โหลดข้อมูลไม่สำเร็จ');toast('โหลดข้อมูลจาก Firestore ไม่สำเร็จ: '+e.message);}
+  });
 }
-window.addEventListener('online',()=>{flushQueue();refresh()});
+window.addEventListener('online',()=>{if(state.user){flushQueue();refresh()}});
 boot();
 </script></body></html>
