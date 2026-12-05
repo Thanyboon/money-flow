@@ -1,4 +1,4 @@
-const CACHE='money-flow-v1.7.0-recurring-analytics-receipts';
+const CACHE='money-flow-v1.8.0-firebase-auth-firestore';
 const FILES=[
   './',
   './index.html',
