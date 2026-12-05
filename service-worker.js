@@ -1,4 +1,4 @@
-const CACHE='money-flow-v1.6.7-backup-restore';
+const CACHE='money-flow-v1.7.0-recurring-analytics-receipts';
 const FILES=[
   './',
   './index.html',
