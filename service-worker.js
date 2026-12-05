@@ -1,4 +1,4 @@
-const CACHE='money-flow-v1.7.1-wallet-dashboard-nav';
+const CACHE='money-flow-v1.7.2-wallet-dashboard-nav';
 const FILES=[
   './',
   './index.html',
