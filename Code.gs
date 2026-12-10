@@ -7,7 +7,7 @@
  * การสื่อสารจาก GitHub Pages ใช้ POST ผ่าน hidden iframe และ postMessage
  */
 const MF = {
-  VERSION: '1.8.0-group-bill-enhanced',
+  VERSION: '1.5.0-member-promptpay-qr',
   TZ: 'Asia/Bangkok',
   SESSION_TTL: 21600,
   LOGIN_LIMIT: 8,
@@ -22,9 +22,9 @@ const MF = {
     SavingsHistory:['id','goalId','type','amount','date','note','createdAt'],
     BankReconciliation:['id','walletId','date','actualBalance','systemBalance','difference','note','createdAt'],
     BillGroups:['id','name','createdAt'],
-    BillMembers:['id','groupId','name','createdAt'],
-    Bills:['id','groupId','title','date','payerMemberId','total','splitMethod','note','createdAt','billType','fullTotal','splitTotal','perPerson','splitCount','participantIds','receiptFileId','receiptUrl','servicePct','serviceAmount','extraAmount','discountPct','discountAmount','feeMethod','currency','fxRate','totalTHB'],
-    BillItems:['id','billId','description','amount','memberShares','createdAt','sourceTransactionId','payerMemberId','adjustedAmount'],
+    BillMembers:['id','groupId','name','createdAt','qrFileId','qrUrl'],
+    Bills:['id','groupId','title','date','payerMemberId','total','splitMethod','note','createdAt','billType','fullTotal','splitTotal','perPerson','splitCount','participantIds','receiptFileId','receiptUrl'],
+    BillItems:['id','billId','description','amount','memberShares','createdAt','sourceTransactionId'],
     BillPayments:['id','billId','fromMemberId','toMemberId','amount','paidAt','status','note','createdAt']
   }
 };
@@ -51,6 +51,7 @@ function doPost(e) {
     if (action === 'bootstrap') result = bootstrap_();
     else if (action === 'mutate') result = mutate_(p);
     else if (action === 'uploadReceipt') result = uploadReceipt_(p);
+    else if (action === 'uploadMemberQr') result = uploadMemberQr_(p);
     else throw new Error('UNKNOWN_ACTION');
   } catch (err) {
     result = {ok:false, error:String(err && err.message || err)};
@@ -113,6 +114,7 @@ function bootstrap_() {
   const ss = spreadsheet_(), data = {};
   ensureBillColumns_(ss);
   ensureBillItemColumns_(ss);
+  ensureBillMemberColumns_(ss);
   ensureTransferColumns_(ss);
   Object.keys(MF.TABLES).forEach(name => {
     const sh = ss.getSheetByName(name);
@@ -156,6 +158,7 @@ function mutate_(p) {
   const sh = spreadsheet_().getSheetByName(table);
   if (!sh) throw new Error('MISSING_SHEET:' + table);
   if (table === 'Transactions') ensureTransferColumns_();
+  if (table === 'BillMembers') ensureBillMemberColumns_();
   const lock = LockService.getScriptLock();
   lock.waitLock(15000);
   try {
@@ -219,6 +222,33 @@ function ensureBillItemColumns_(ss) {
   const missing=wanted.filter(h=>!existing.includes(h));
   if(missing.length) sh.getRange(1,sh.getLastColumn()+1,1,missing.length).setValues([missing]);
 }
+
+function ensureBillMemberColumns_(ss) {
+  ss = ss || spreadsheet_();
+  const sh = ss.getSheetByName('BillMembers');
+  if (!sh) throw new Error('MISSING_SHEET:BillMembers');
+  const existing = sh.getRange(1,1,1,Math.max(1,sh.getLastColumn())).getValues()[0].map(String);
+  const wanted = MF.TABLES.BillMembers;
+  const missing = wanted.filter(h => !existing.includes(h));
+  if (missing.length) sh.getRange(1,sh.getLastColumn()+1,1,missing.length).setValues([missing]);
+}
+function uploadMemberQr_(p) {
+  const data = String(p.data || '');
+  if (!data || data.length > 1800000) throw new Error('IMAGE_TOO_LARGE: กรุณาเลือกรูปที่เล็กกว่า 1.3 MB');
+  const mime = String(p.mimeType || 'image/jpeg');
+  if (!/^image\/(jpeg|png|webp)$/.test(mime)) throw new Error('INVALID_IMAGE_TYPE');
+  const bytes = Utilities.base64Decode(data);
+  const name = String(p.fileName || 'promptpay-qr.jpg').replace(/[^\w.\-ก-๙]/g,'_');
+  const blob = Utilities.newBlob(bytes,mime,name);
+  const props = PropertiesService.getScriptProperties();
+  let folderId = props.getProperty('MF_QR_FOLDER_ID'), folder;
+  if (folderId) { try { folder = DriveApp.getFolderById(folderId); } catch(e) { folder = null; } }
+  if (!folder) { folder = DriveApp.createFolder('MONEY FLOW PromptPay QR'); props.setProperty('MF_QR_FOLDER_ID',folder.getId()); }
+  const file = folder.createFile(blob);
+  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK,DriveApp.Permission.VIEW);
+  return {ok:true,fileId:file.getId(),url:'https://drive.google.com/uc?export=view&id='+file.getId()};
+}
+
 function uploadReceipt_(p) {
   const data=String(p.data||'');
   if(!data || data.length>1800000) throw new Error('IMAGE_TOO_LARGE: กรุณาเลือกรูปที่เล็กกว่า 1.3 MB');
@@ -240,7 +270,7 @@ function validateRow_(table, row) {
     Transactions:['amount'], Wallets:['openingBalance'], Budgets:['amount'],
     SavingsGoals:['targetAmount','currentAmount'], SavingsHistory:['amount'],
     BankReconciliation:['actualBalance','systemBalance','difference'],
-    Bills:['total','servicePct','serviceAmount','extraAmount','discountPct','discountAmount','fxRate','totalTHB'], BillItems:['amount','adjustedAmount'], BillPayments:['amount']
+    Bills:['total'], BillItems:['amount'], BillPayments:['amount']
   };
   (amountFields[table] || []).forEach(k => {
     if (row[k] !== undefined && row[k] !== '' && !Number.isFinite(Number(row[k]))) throw new Error('INVALID_NUMBER:' + k);
