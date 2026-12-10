@@ -1,23 +1,67 @@
-# MONEY FLOW v1.8.0 — Enhanced Bill Foundation
+# MONEY FLOW v1.7.2
 
-This package is based on MONEY FLOW v1.7.2 and preserves the existing Google Sheets table names and records.
+## รวมฟีเจอร์จากแผน v1.7.0
 
-## Included in this package
-- Enhanced bill editor with service charge percentage, additional fixed amount, percentage/fixed discounts.
-- Fee allocation selector (proportional or equal) and manual currency conversion rate.
-- Per-line payer selection (select payer before adding each line).
-- Extended Apps Script schema for bill fee/currency/payer fields. Existing `Bills` and `BillItems` headers are extended by appending missing columns; existing rows are not cleared.
-- Existing group/member data and existing bill data remain in the same sheets.
+### 1) รายการประจำ
+- เพิ่ม/แก้ไข/หยุดชั่วคราว/ลบรายการประจำ
+- รองรับทุกวัน ทุกสัปดาห์ ทุกเดือน และทุกปี
+- ตั้งวันที่เริ่มต้นและวันสิ้นสุด หมวดหมู่ กระเป๋าเงิน และหมายเหตุ
+- แสดงรายการที่ถึงกำหนด และให้ผู้ใช้ยืนยันก่อนสร้างธุรกรรม
+- ใช้รหัสธุรกรรมแบบกำหนดจากกฎและรอบเวลา เพื่อลดโอกาสสร้างรายการซ้ำเมื่อกดซ้ำหรือซิงค์ซ้ำ
+- เก็บกฎไว้ในตาราง Settings เดิม ไม่เพิ่มชีตใหม่
 
-## Important deployment status
-This is **not yet a production-certified release**. The editor and schema extension have been syntax-checked, but the following requested functions are not complete/verified in this package: full multi-payer settlement ledger, net-debt optimization and admin confirmation flow, PromptPay EMV QR generation and member PromptPay storage, proportional per-person liability editor, and live Apps Script/Google Sheets integration tests.
+### 2) วิเคราะห์การเงิน
+- เปรียบเทียบรายรับ/รายจ่ายและอัตราการออมของเดือนที่เลือก
+- เปรียบเทียบรายจ่ายกับเดือนก่อน
+- แสดงแนวโน้มรายรับและรายจ่ายย้อนหลัง 6 เดือน
+- แสดงหมวดหมู่ที่ใช้จ่ายสูงสุด
+- ประมาณการรายจ่ายสิ้นเดือนจากค่าเฉลี่ยรายวัน และประมาณค่าใช้จ่ายประจำรายเดือน
+- ตัวเลขคาดการณ์เป็นเพียงการประมาณจากข้อมูลที่บันทึก ไม่ใช่ยอดเงินจริงที่รับประกัน
 
-Do not replace the live GitHub Pages app or deploy this backend as the production version until those items are implemented and tested. No database initialization or sheet reset is required or included.
+### 3) สแกนใบเสร็จ
+- เปิดกล้องหรือเลือกรูปใบเสร็จจากอุปกรณ์
+- ใช้ Tesseract.js ภาษาไทยและอังกฤษอ่านข้อความในเบราว์เซอร์
+- แสดงข้อความ OCR และยอดเงินที่ระบบคาดเดาให้ตรวจสอบ/แก้ไขก่อนนำไปกรอกธุรกรรม
+- ต้องเชื่อมต่ออินเทอร์เน็ตเพื่อโหลดไลบรารีและข้อมูลภาษาในครั้งแรก
+- ความแม่นยำขึ้นกับคุณภาพรูปและรูปแบบใบเสร็จ ผู้ใช้ต้องตรวจยอดและวันที่เองก่อนบันทึก
 
-## Apps Script schema update
-The `Code.gs` file is based on the Apps Script source supplied in this conversation. It extends the existing `Bills` and `BillItems` schemas. The existing `ensureBillColumns_()` and `ensureBillItemColumns_()` functions append missing headers during `bootstrap_()`; they do not overwrite existing rows.
+## ความเข้ากันได้และข้อมูลเดิม
+- ใช้ฐานจาก MONEY FLOW v1.6.7
+- ไม่แก้ Code.gs และไม่เปลี่ยนโครงสร้างชีต
+- รายการประจำจัดเก็บใน Settings เดิม ส่วนธุรกรรมที่สร้างจะจัดเก็บใน Transactions เดิม
+- ระบบสำรองและกู้คืน JSON/CSV จาก v1.6.7 ยังคงอยู่
+- ไอคอน MONEY FLOW เวอร์ชันล่าสุดยังคงอยู่
 
-## Checks performed
-- Front-end inline JavaScript syntax check with Node.js: passed.
-- Apps Script source syntax check: pending Apps Script runtime validation.
-- Live Sheets/API tests: not performed.
+## ติดตั้ง
+1. แตกไฟล์ ZIP
+2. แทนที่ไฟล์ทั้ง 8 ไฟล์ใน GitHub Repository
+3. Commit changes และรอ GitHub Pages เผยแพร่
+4. เปิดแอปใหม่/รีเฟรช หากยังเห็นไฟล์เก่าให้ปิดแอปแล้วเปิดใหม่
+
+ไม่ต้อง Deploy Apps Script ใหม่ เพราะไม่ได้แก้ Code.gs
+
+## ขอบเขตการทดสอบ
+ตรวจ JavaScript syntax, โครงสร้าง ZIP และการมีอยู่ของไฟล์ทั้ง 8 รายการแล้ว ยังไม่ได้ทดสอบ OCR บนอุปกรณ์จริงหรือการบันทึกกับ Google Sheets จริงในบัญชีของผู้ใช้ แนะนำสำรองข้อมูลก่อนอัปเดต และลองสร้างกฎรายการประจำทดสอบหนึ่งรายการก่อนใช้งานจริง
+
+
+## MONEY FLOW v1.7.2 (ปรับปรุงจาก v1.7.0)
+- เพิ่มตัวเลือกกระเป๋าเงินในหน้า “ภาพรวมการเงิน” เพื่อกรองยอดรายรับ รายจ่าย สุทธิ กราฟ 6 เดือน รายวัน รายการล่าสุด และหมวดหมู่ตามกระเป๋าที่เลือก; ค่าเริ่มต้นยังเป็นรวมทุกกระเป๋าเหมือนเดิม
+- เพิ่มการจัดเรียงแถบเมนูด้วยปุ่มขึ้น/ลง และแก้ชื่อเมนูได้ในหน้า “ตั้งค่า”
+- เก็บค่าการจัดเรียง/ชื่อเมนูใน Settings เดิม ไม่เพิ่มชีตและไม่เปลี่ยน Code.gs
+- คงรายการประจำ การวิเคราะห์การเงิน สแกนใบเสร็จ และสำรอง/กู้คืนจาก v1.7.0
+
+
+## สถานะความพร้อมใช้งาน v1.7.2
+- ตรวจไวยากรณ์ JavaScript ด้วย Node.js แล้ว
+- ตรวจโครงสร้าง ZIP และไฟล์ที่จำเป็นครบ 8 ไฟล์แล้ว
+- ตรวจโค้ดตัวกรองกระเป๋าเงินในหน้า Dashboard: กรองรายรับ/รายจ่าย/กราฟ/รายการ/หมวดหมู่ตาม `walletId`; การโอนเงินยังไม่ถูกรวมเป็นรายรับหรือรายจ่าย
+- ตรวจโค้ดจัดเรียง/เปลี่ยนชื่อเมนู: บันทึกผ่านตาราง Settings เดิม
+- ยังไม่ได้เชื่อมต่อทดสอบกับ Apps Script และ Google Sheets จริงของเจ้าของบัญชี และยังไม่ได้ทดสอบบนอุปกรณ์มือถือ/คอมพิวเตอร์จริง จึงไม่สามารถรับรองว่าใช้งานจริงครบทุกกรณีได้
+- ควรสำรอง JSON ก่อนติดตั้ง และทดลองบนสำเนา/บัญชีทดสอบก่อนแทนที่เว็บที่ใช้งานจริง
+
+
+### v1.7.2: จัดเรียงเมนูด้วยการลาก
+- ในหน้า Settings สามารถแตะค้างปุ่ม ⋮⋮ แล้วลากเมนูขึ้นลงได้เหมือนการจัดเรียงกระเป๋าเงิน
+- ชื่อเมนูยังแก้ไขได้ในช่องข้อความ
+- ลำดับเมนูบันทึกใน Settings ด้วยคีย์ `mf_nav_order` และซิงค์ผ่าน Apps Script เดิม
+\n\n## v1.7.4 — Bill transaction picker\n- เลือกรายจ่ายที่บันทึกไว้แล้วจากหน้ารายการมาเพิ่มในบิลได้โดยไม่ต้องกรอกซ้ำ\n- ค้นหาจากชื่อรายการ หมวดหมู่ บัญชี หรือวันที่\n- กรองรายการทั้งหมด เดือนนี้ 30 วันล่าสุด หรือ 7 วันล่าสุด\n- ป้องกันการเพิ่มรายการเดิมซ้ำในบิลเดียวกัน\n- ไม่ต้องเปลี่ยน Apps Script หรือ Google Sheets เพราะใช้ sourceTransactionId เดิม\n
