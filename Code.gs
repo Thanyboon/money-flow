@@ -7,14 +7,14 @@
  * การสื่อสารจาก GitHub Pages ใช้ POST ผ่าน hidden iframe และ postMessage
  */
 const MF = {
-  VERSION: '1.1.0-public-no-password',
+  VERSION: '1.8.0-group-bill-enhanced',
   TZ: 'Asia/Bangkok',
   SESSION_TTL: 21600,
   LOGIN_LIMIT: 8,
   LOGIN_WINDOW: 900,
   TABLES: {
     Settings:['id','key','value','updatedAt'],
-    Transactions:['id','type','amount','categoryId','walletId','date','note','createdAt','updatedAt'],
+    Transactions:['id','type','amount','categoryId','walletId','date','note','createdAt','updatedAt','transferId','transferPeerWalletId'],
     Wallets:['id','name','type','openingBalance','color','active','createdAt','updatedAt'],
     Categories:['id','name','type','icon','color','active'],
     Budgets:['id','month','categoryId','amount','createdAt','updatedAt'],
@@ -23,8 +23,8 @@ const MF = {
     BankReconciliation:['id','walletId','date','actualBalance','systemBalance','difference','note','createdAt'],
     BillGroups:['id','name','createdAt'],
     BillMembers:['id','groupId','name','createdAt'],
-    Bills:['id','groupId','title','date','payerMemberId','total','splitMethod','note','createdAt'],
-    BillItems:['id','billId','description','amount','memberShares','createdAt'],
+    Bills:['id','groupId','title','date','payerMemberId','total','splitMethod','note','createdAt','billType','fullTotal','splitTotal','perPerson','splitCount','participantIds','receiptFileId','receiptUrl','servicePct','serviceAmount','extraAmount','discountPct','discountAmount','feeMethod','currency','fxRate','totalTHB'],
+    BillItems:['id','billId','description','amount','memberShares','createdAt','sourceTransactionId','payerMemberId','adjustedAmount'],
     BillPayments:['id','billId','fromMemberId','toMemberId','amount','paidAt','status','note','createdAt']
   }
 };
@@ -50,6 +50,7 @@ function doPost(e) {
     const action = String(p.action || '');
     if (action === 'bootstrap') result = bootstrap_();
     else if (action === 'mutate') result = mutate_(p);
+    else if (action === 'uploadReceipt') result = uploadReceipt_(p);
     else throw new Error('UNKNOWN_ACTION');
   } catch (err) {
     result = {ok:false, error:String(err && err.message || err)};
@@ -110,6 +111,9 @@ function seedCategories_() {
 }
 function bootstrap_() {
   const ss = spreadsheet_(), data = {};
+  ensureBillColumns_(ss);
+  ensureBillItemColumns_(ss);
+  ensureTransferColumns_(ss);
   Object.keys(MF.TABLES).forEach(name => {
     const sh = ss.getSheetByName(name);
     if (!sh) throw new Error('MISSING_SHEET:' + name);
@@ -131,12 +135,27 @@ function readTable_(sh) {
     return o;
   });
 }
+function ensureTransferColumns_() {
+  const sh = spreadsheet_().getSheetByName('Transactions');
+  if (!sh) throw new Error('MISSING_SHEET: Transactions');
+  const lastCol = Math.max(1, sh.getLastColumn());
+  const current = sh.getRange(1, 1, 1, lastCol).getValues()[0].map(String);
+  ['transferId','transferPeerWalletId'].forEach(name => {
+    if (!current.includes(name)) {
+      const next = sh.getLastColumn() + 1;
+      sh.getRange(1, next).setValue(name);
+      current.push(name);
+    }
+  });
+}
+
 function mutate_(p) {
   const table = String(p.table || '');
   if (!Object.prototype.hasOwnProperty.call(MF.TABLES, table)) throw new Error('INVALID_TABLE');
   const op = String(p.op || '');
   const sh = spreadsheet_().getSheetByName(table);
   if (!sh) throw new Error('MISSING_SHEET:' + table);
+  if (table === 'Transactions') ensureTransferColumns_();
   const lock = LockService.getScriptLock();
   lock.waitLock(15000);
   try {
@@ -170,18 +189,67 @@ function mutate_(p) {
     lock.releaseLock();
   }
 }
+
+function ensureTransferColumns_(ss) {
+  ss = ss || spreadsheet_();
+  const sh=ss.getSheetByName('Transactions');
+  if(!sh) throw new Error('MISSING_SHEET:Transactions');
+  const existing=sh.getRange(1,1,1,Math.max(1,sh.getLastColumn())).getValues()[0].map(String);
+  ['transferId','transferPeerWalletId'].forEach(h=>{
+    if(!existing.includes(h)){
+      const col=sh.getLastColumn()+1;
+      sh.getRange(1,col).setValue(h);
+    }
+  });
+}
+
+function ensureBillColumns_(ss) {
+  const sh=ss.getSheetByName('Bills');
+  if(!sh) throw new Error('MISSING_SHEET:Bills');
+  const existing=sh.getRange(1,1,1,Math.max(1,sh.getLastColumn())).getValues()[0].map(String);
+  const wanted=MF.TABLES.Bills;
+  const missing=wanted.filter(h=>!existing.includes(h));
+  if(missing.length) sh.getRange(1,sh.getLastColumn()+1,1,missing.length).setValues([missing]);
+}
+function ensureBillItemColumns_(ss) {
+  const sh=ss.getSheetByName('BillItems');
+  if(!sh) throw new Error('MISSING_SHEET:BillItems');
+  const existing=sh.getRange(1,1,1,Math.max(1,sh.getLastColumn())).getValues()[0].map(String);
+  const wanted=MF.TABLES.BillItems;
+  const missing=wanted.filter(h=>!existing.includes(h));
+  if(missing.length) sh.getRange(1,sh.getLastColumn()+1,1,missing.length).setValues([missing]);
+}
+function uploadReceipt_(p) {
+  const data=String(p.data||'');
+  if(!data || data.length>1800000) throw new Error('IMAGE_TOO_LARGE: กรุณาเลือกรูปที่เล็กกว่า 1.3 MB');
+  const mime=String(p.mimeType||'image/jpeg');
+  if(!/^image\/(jpeg|png|webp)$/.test(mime)) throw new Error('INVALID_IMAGE_TYPE');
+  const bytes=Utilities.base64Decode(data);
+  const blob=Utilities.newBlob(bytes,mime,String(p.fileName||'receipt.jpg').replace(/[^\w.\-ก-๙]/g,'_'));
+  const props=PropertiesService.getScriptProperties();
+  let folderId=props.getProperty('MF_RECEIPT_FOLDER_ID'), folder;
+  if(folderId) { try { folder=DriveApp.getFolderById(folderId); } catch(e) { folder=null; } }
+  if(!folder) { folder=DriveApp.createFolder('MONEY FLOW Receipts'); props.setProperty('MF_RECEIPT_FOLDER_ID',folder.getId()); }
+  const file=folder.createFile(blob);
+  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK,DriveApp.Permission.VIEW);
+  return {ok:true,fileId:file.getId(),url:'https://drive.google.com/uc?export=view&id='+file.getId()};
+}
+
 function validateRow_(table, row) {
   const amountFields = {
     Transactions:['amount'], Wallets:['openingBalance'], Budgets:['amount'],
     SavingsGoals:['targetAmount','currentAmount'], SavingsHistory:['amount'],
     BankReconciliation:['actualBalance','systemBalance','difference'],
-    Bills:['total'], BillItems:['amount'], BillPayments:['amount']
+    Bills:['total','servicePct','serviceAmount','extraAmount','discountPct','discountAmount','fxRate','totalTHB'], BillItems:['amount','adjustedAmount'], BillPayments:['amount']
   };
   (amountFields[table] || []).forEach(k => {
     if (row[k] !== undefined && row[k] !== '' && !Number.isFinite(Number(row[k]))) throw new Error('INVALID_NUMBER:' + k);
   });
   if (table === 'Transactions') {
-    if (!['income','expense'].includes(String(row.type))) throw new Error('INVALID_TRANSACTION_TYPE');
+    if (!['income','expense','transfer_in','transfer_out'].includes(String(row.type))) throw new Error('INVALID_TRANSACTION_TYPE');
+    if ((row.type === 'transfer_in' || row.type === 'transfer_out') && (!row.transferId || !row.transferPeerWalletId)) {
+      throw new Error('MISSING_TRANSFER_FIELDS');
+    }
     if (!(Number(row.amount) > 0)) throw new Error('INVALID_AMOUNT');
     if (!row.walletId || !row.date) throw new Error('MISSING_TRANSACTION_FIELDS');
   }
