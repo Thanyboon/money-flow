@@ -7,7 +7,7 @@
  * การสื่อสารจาก GitHub Pages ใช้ POST ผ่าน hidden iframe และ postMessage
  */
 const MF = {
-  VERSION: '1.6.0-bill-payment-methods',
+  VERSION: '1.6.1-saved-payment-accounts',
   TZ: 'Asia/Bangkok',
   SESSION_TTL: 21600,
   LOGIN_LIMIT: 8,
@@ -23,7 +23,7 @@ const MF = {
     BankReconciliation:['id','walletId','date','actualBalance','systemBalance','difference','note','createdAt'],
     BillGroups:['id','name','createdAt'],
     BillMembers:['id','groupId','name','createdAt','qrFileId','qrUrl'],
-    Bills:['id','groupId','title','date','payerMemberId','total','splitMethod','note','createdAt','billType','fullTotal','splitTotal','perPerson','splitCount','participantIds','receiptFileId','receiptUrl','paymentMethod','paymentQrFileId','paymentQrUrl','paymentPromptpayName','paymentPromptpayId','paymentBankName','paymentBankAccountName','paymentBankAccountNo','paymentBankBranch'],
+    Bills:['id','groupId','title','date','payerMemberId','total','splitMethod','note','createdAt','billType','fullTotal','splitTotal','perPerson','splitCount','participantIds','receiptFileId','receiptUrl','paymentMethod','paymentQrFileId','paymentQrUrl','paymentPromptpayName','paymentPromptpayId','paymentBankName','paymentBankAccountName','paymentBankAccountNo','paymentBankBranch','paymentAccountId','paymentAccountName'],
     BillItems:['id','billId','description','amount','memberShares','createdAt','sourceTransactionId'],
     BillPayments:['id','billId','fromMemberId','toMemberId','amount','paidAt','status','note','createdAt']
   }
