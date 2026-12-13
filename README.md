@@ -1,17 +1,19 @@
-# MONEY FLOW v1.8.1 — Bill QR + Mobile Fix
+# MONEY FLOW v1.8.3 — QR Image + Mobile App Polish
 
-## แก้ไขจาก v1.8.0
-- แก้การอ่านค่า Settings ให้รองรับทั้งค่าที่เก็บเป็น JSON และ URL รูป QR แบบข้อความธรรมดา
-  - ปัญหาเดิม: QR กลางถูกบันทึกเป็น URL ตรง ๆ แต่ settingValue พยายาม JSON.parse และคืนค่าว่างเมื่อ parse ไม่ได้ จึงไม่แสดง QR ในรายละเอียดบิลทั่วไป
-- ปุ่มแก้ไขบิลและลบบิลในหน้ารายละเอียดบิลถูกจัดเป็นแถบปุ่มติดด้านล่างของหน้าต่างบนมือถือ เพื่อให้กดได้ง่ายและไม่ต้องเลื่อนหาปุ่ม
-- คงการแสดง QR ในหน้าหารบิลเท่านั้น ไม่เพิ่ม QR ในหน้ารายรับ/รายจ่าย
+## Changes
+- QR images use the Google Drive thumbnail endpoint for inline display, rather than the `uc?export=view` URL that can fail in embedded image rendering.
+- The front end normalizes previously saved Drive URLs to thumbnail URLs, so existing QR records do not need to be uploaded again.
+- The bill detail QR image keeps a direct-open link as a fallback.
+- The MONEY FLOW top header is no longer sticky, preventing it from covering content while scrolling.
+- Mobile navigation gets safe-area spacing, translucent app-like styling, and tap feedback.
 
-## วิธีติดตั้ง
-1. แตก ZIP
-2. อัปโหลดไฟล์ทั้งหมดในโฟลเดอร์ไปแทนไฟล์เดิมบน GitHub Pages
-3. เปิดเว็บใหม่แบบ hard refresh หรือปิดแล้วเปิด PWA ใหม่
+## Install
+1. Replace the front-end files on GitHub Pages with the files in this ZIP.
+2. Replace `Code.gs` in the existing Apps Script project with this version.
+3. Save, then Deploy > Manage deployments > Edit > New version > Deploy.
+4. Reload the PWA. Existing QR images should display without uploading again.
 
-ไม่ต้องแก้ Code.gs หรือ Google Sheets หาก backend เดิมรองรับ `uploadMemberQr` อยู่แล้ว
+No sheet reset or database initialization is required. Existing data remains in place.
 
-## หมายเหตุ
-ตรวจไวยากรณ์ JavaScript และความสมบูรณ์ของ ZIP แล้ว แต่ยังไม่ได้ทดสอบกับบัญชี Google Drive/Sheets จริง
+## Validation
+JavaScript syntax and ZIP integrity were checked. Inline Drive image display still depends on the QR file being shared as Anyone with the link, Viewer; the upload function already applies that sharing setting. This build has not been live-tested against the user's Google account.

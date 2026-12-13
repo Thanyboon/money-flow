@@ -7,7 +7,7 @@
  * การสื่อสารจาก GitHub Pages ใช้ POST ผ่าน hidden iframe และ postMessage
  */
 const MF = {
-  VERSION: '1.5.0-member-promptpay-qr',
+  VERSION: '1.5.1-drive-authorization-fix',
   TZ: 'Asia/Bangkok',
   SESSION_TTL: 21600,
   LOGIN_LIMIT: 8,
@@ -246,7 +246,7 @@ function uploadMemberQr_(p) {
   if (!folder) { folder = DriveApp.createFolder('MONEY FLOW PromptPay QR'); props.setProperty('MF_QR_FOLDER_ID',folder.getId()); }
   const file = folder.createFile(blob);
   file.setSharing(DriveApp.Access.ANYONE_WITH_LINK,DriveApp.Permission.VIEW);
-  return {ok:true,fileId:file.getId(),url:'https://drive.google.com/uc?export=view&id='+file.getId()};
+  return {ok:true,fileId:file.getId(),url:'https://drive.google.com/thumbnail?id='+file.getId()+'&sz=w1000'};
 }
 
 function uploadReceipt_(p) {
@@ -262,7 +262,7 @@ function uploadReceipt_(p) {
   if(!folder) { folder=DriveApp.createFolder('MONEY FLOW Receipts'); props.setProperty('MF_RECEIPT_FOLDER_ID',folder.getId()); }
   const file=folder.createFile(blob);
   file.setSharing(DriveApp.Access.ANYONE_WITH_LINK,DriveApp.Permission.VIEW);
-  return {ok:true,fileId:file.getId(),url:'https://drive.google.com/uc?export=view&id='+file.getId()};
+  return {ok:true,fileId:file.getId(),url:'https://drive.google.com/thumbnail?id='+file.getId()+'&sz=w1000'};
 }
 
 function validateRow_(table, row) {
@@ -293,4 +293,27 @@ function validateRow_(table, row) {
 function safeCell_(value) {
   if (typeof value === 'string' && /^[=+\-@]/.test(value)) return "'" + value;
   return value;
+}
+
+/**
+ * รันฟังก์ชันนี้ด้วยตนเองจาก Apps Script Editor เพียงครั้งเดียว
+ * เพื่ออนุญาตให้ Web App ใช้ Google Drive สำหรับอัปโหลด QR พร้อมเพย์
+ * ไม่แตะต้องหรือลบไฟล์/ข้อมูลเดิม
+ */
+function authorizeMoneyFlowDrive() {
+  const props = PropertiesService.getScriptProperties();
+  let folderId = props.getProperty('MF_QR_FOLDER_ID');
+  let folder = null;
+
+  if (folderId) {
+    try { folder = DriveApp.getFolderById(folderId); } catch (err) { folder = null; }
+  }
+  if (!folder) {
+    folder = DriveApp.createFolder('MONEY FLOW PromptPay QR');
+    props.setProperty('MF_QR_FOLDER_ID', folder.getId());
+  }
+
+  // Force the Drive authorization check while this function is run manually.
+  const folderName = folder.getName();
+  return 'Google Drive พร้อมใช้งาน: ' + folderName;
 }
