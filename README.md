@@ -1,19 +1,25 @@
-# MONEY FLOW v1.8.3 — QR Image + Mobile App Polish
+# MONEY FLOW v1.8.4 — Bill Payment Options
 
-## Changes
-- QR images use the Google Drive thumbnail endpoint for inline display, rather than the `uc?export=view` URL that can fail in embedded image rendering.
-- The front end normalizes previously saved Drive URLs to thumbnail URLs, so existing QR records do not need to be uploaded again.
-- The bill detail QR image keeps a direct-open link as a fallback.
-- The MONEY FLOW top header is no longer sticky, preventing it from covering content while scrolling.
-- Mobile navigation gets safe-area spacing, translucent app-like styling, and tap feedback.
+เพิ่มตัวเลือกช่องทางรับเงินในฟอร์มสร้าง/แก้ไขบิล โดยข้อมูลผูกกับบิลแต่ละใบ ไม่เปลี่ยนข้อมูลสมาชิกหรือรายการเดิม
 
-## Install
-1. Replace the front-end files on GitHub Pages with the files in this ZIP.
-2. Replace `Code.gs` in the existing Apps Script project with this version.
-3. Save, then Deploy > Manage deployments > Edit > New version > Deploy.
-4. Reload the PWA. Existing QR images should display without uploading again.
+## ช่องทางที่เลือกได้
+- ไม่ระบุช่องทางรับเงิน
+- รูป QR พร้อมเพย์: อัปโหลดรูป PNG/JPG/WEBP
+- หมายเลขพร้อมเพย์: ระบุชื่อผู้รับและเบอร์/เลขพร้อมเพย์
+- เลขบัญชีธนาคาร: ระบุธนาคาร ชื่อบัญชี เลขบัญชี และสาขา (สาขาไม่บังคับ)
 
-No sheet reset or database initialization is required. Existing data remains in place.
+เมื่อเปิดรายละเอียดบิล จะแสดงช่องทางที่เลือกพร้อมยอดที่ต้องชำระต่อคน โดย QR ใช้รูปที่อัปโหลดและแสดงในหน้าบิล
 
-## Validation
-JavaScript syntax and ZIP integrity were checked. Inline Drive image display still depends on the QR file being shared as Anyone with the link, Viewer; the upload function already applies that sharing setting. This build has not been live-tested against the user's Google account.
+## การติดตั้ง
+1. อัปโหลดไฟล์หน้าเว็บและไอคอนจาก ZIP ไปแทนของเดิมบน GitHub Pages
+2. นำ `Code.gs` จาก ZIP ไปแทนโค้ดเดิมใน Apps Script
+3. กด Save แล้ว Deploy > Manage deployments > Edit > New version > Deploy
+4. เปิดแอปใหม่แล้วแก้ไขหรือสร้างบิลเพื่อเลือกช่องทางรับเงิน
+
+## ข้อมูลเดิม
+- เพิ่มคอลัมน์ใหม่ต่อท้ายชีต `Bills` อัตโนมัติผ่านการทำงานปกติของ bootstrap
+- ไม่ลบหรือเขียนทับแถวเดิม และไม่ต้องเรียก initializeDatabase()
+- บิลเดิมที่ไม่มี paymentMethod จะยังใช้ QR แบบเดิมต่อไป
+
+## หมายเหตุ
+ตรวจไวยากรณ์ JavaScript ของหน้าเว็บและ Apps Script รวมถึง ZIP แล้ว แต่ยังไม่ได้ทดสอบการอัปโหลด/การซิงค์กับบัญชี Google จริง
